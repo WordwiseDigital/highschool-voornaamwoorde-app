@@ -1,787 +1,191 @@
 <!DOCTYPE html>
 <html lang="af">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Voornaamwoorde - Afrikaans FAL</title>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/lucide/0.263.1/umd/lucide.js"></script>
-    <script>
-        // Simple icon replacement system
-        const icons = {
-            'book': '📚',
-            'target': '🎯',
-            'users': '👥',
-            'key': '🔑',
-            'arrow-right': '➡️',
-            'cloud': '☁️',
-            'trophy': '🏆',
-            'check': '✅',
-            'x': '❌',
-            'refresh-cw': '🔄'
-        };
-        
-        function createIcons() {
-            document.querySelectorAll('[data-lucide]').forEach(element => {
-                const iconName = element.getAttribute('data-lucide');
-                if (icons[iconName]) {
-                    element.innerHTML = icons[iconName];
-                    element.style.display = 'inline-block';
-                    element.style.fontSize = '1.2em';
-                }
-            });
-        }
-    </script>
-    <style>
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: linear-gradient(135deg, #e0f2fe 0%, #f3e5f5 100%);
-            min-height: 100vh;
-            padding: 1rem;
-        }
-
-        .container {
-            max-width: 64rem;
-            margin: 0 auto;
-        }
-
-        .nav-bar {
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            margin-bottom: 1.5rem;
-            padding: 1rem;
-        }
-
-        .nav-buttons {
-            display: flex;
-            gap: 1rem;
-        }
-
-        .nav-btn {
-            padding: 0.5rem 1rem;
-            border: none;
-            border-radius: 0.5rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: all 0.2s;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .nav-btn.active {
-            background: #3b82f6;
-            color: white;
-        }
-
-        .nav-btn:not(.active) {
-            background: transparent;
-            color: #3b82f6;
-        }
-
-        .nav-btn:not(.active):hover {
-            background: #eff6ff;
-        }
-
-        .nav-btn.quiz-btn.active {
-            background: #8b5cf6;
-        }
-
-        .nav-btn.quiz-btn:not(.active) {
-            color: #8b5cf6;
-        }
-
-        .nav-btn.quiz-btn:not(.active):hover {
-            background: #f5f3ff;
-        }
-
-        .content-section {
-            display: none;
-        }
-
-        .content-section.active {
-            display: block;
-        }
-
-        .lesson-header {
-            background: linear-gradient(135deg, #2563eb 0%, #7c3aed 100%);
-            color: white;
-            padding: 2rem;
-            border-radius: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .lesson-title {
-            font-size: 1.875rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .lesson-subtitle {
-            color: #bfdbfe;
-        }
-
-        .pronoun-card {
-            background: white;
-            border-left: 4px solid;
-            padding: 2rem;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            margin-bottom: 1.5rem;
-        }
-
-        .pronoun-card.personal {
-            border-left-color: #10b981;
-        }
-
-        .pronoun-card.possessive {
-            border-left-color: #3b82f6;
-        }
-
-        .pronoun-card.relative {
-            border-left-color: #8b5cf6;
-        }
-
-        .pronoun-card.impersonal {
-            border-left-color: #f59e0b;
-        }
-
-        .card-title {
-            font-size: 1.25rem;
-            font-weight: bold;
-            margin-bottom: 0.75rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .card-title.personal { color: #047857; }
-        .card-title.possessive { color: #1d4ed8; }
-        .card-title.relative { color: #6d28d9; }
-        .card-title.impersonal { color: #d97706; }
-
-        .card-description {
-            color: #374151;
-            margin-bottom: 0.75rem;
-        }
-
-        .pronoun-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 1rem;
-            margin-bottom: 0.75rem;
-        }
-
-        .pronoun-type {
-            font-weight: 600;
-        }
-
-        .pronoun-type.personal { color: #10b981; }
-        .pronoun-type.possessive { color: #3b82f6; }
-        .pronoun-type.relative { color: #8b5cf6; }
-        .pronoun-type.impersonal { color: #f59e0b; }
-
-        .example-box {
-            padding: 0.75rem;
-            border-radius: 0.25rem;
-            font-style: italic;
-            margin-top: 0.75rem;
-        }
-
-        .example-box.personal { background: #ecfdf5; }
-        .example-box.possessive { background: #eff6ff; }
-        .example-box.relative { background: #f5f3ff; }
-        .example-box.impersonal { background: #fffbeb; }
-
-        .quiz-container {
-            background: white;
-            border-radius: 0.5rem;
-            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-            padding: 2rem;
-        }
-
-        .quiz-header {
-            font-size: 1.875rem;
-            font-weight: bold;
-            color: #6d28d9;
-            margin-bottom: 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .question-container {
-            border-bottom: 1px solid #e5e7eb;
-            padding-bottom: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .question-container:last-of-type {
-            border-bottom: none;
-        }
-
-        .question-title {
-            font-size: 1.125rem;
-            font-weight: 600;
-            margin-bottom: 0.75rem;
-        }
-
-        .answer-input {
-            width: 100%;
-            padding: 0.75rem;
-            border: 1px solid #d1d5db;
-            border-radius: 0.5rem;
-            font-size: 1rem;
-        }
-
-        .answer-input:focus {
-            outline: none;
-            border-color: #8b5cf6;
-            box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
-        }
-
-        .radio-options {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-        }
-
-        .radio-option {
-            display: flex;
-            align-items: center;
-            gap: 0.75rem;
-            cursor: pointer;
-        }
-
-        .radio-option input[type="radio"] {
-            color: #8b5cf6;
-        }
-
-        .submit-btn {
-            width: 100%;
-            background: #8b5cf6;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 0.5rem;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-        }
-
-        .submit-btn:hover {
-            background: #7c3aed;
-        }
-
-        .results-container {
-            text-align: center;
-            margin-bottom: 2rem;
-        }
-
-        .score-card {
-            padding: 2rem;
-            border-radius: 0.5rem;
-            margin-bottom: 1.5rem;
-        }
-
-        .score-card.excellent {
-            background: #ecfdf5;
-            color: #065f46;
-        }
-
-        .score-card.good {
-            background: #fffbeb;
-            color: #92400e;
-        }
-
-        .score-card.needs-improvement {
-            background: #fef2f2;
-            color: #991b1b;
-        }
-
-        .score-title {
-            font-size: 1.5rem;
-            font-weight: bold;
-            margin-bottom: 0.5rem;
-        }
-
-        .score-message {
-            font-size: 1.125rem;
-        }
-
-        .answers-section h4 {
-            font-size: 1.25rem;
-            font-weight: bold;
-            margin-bottom: 1rem;
-        }
-
-        .answer-review {
-            border: 1px solid #e5e7eb;
-            border-radius: 0.5rem;
-            padding: 1rem;
-            margin-bottom: 1rem;
-        }
-
-        .answer-header {
-            display: flex;
-            align-items: flex-start;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-
-        .answer-content {
-            flex: 1;
-        }
-
-        .user-answer {
-            font-size: 0.875rem;
-            margin-top: 0.25rem;
-        }
-
-        .user-answer.correct {
-            color: #059669;
-        }
-
-        .user-answer.incorrect {
-            color: #dc2626;
-        }
-
-        .correct-answer {
-            color: #059669;
-            font-size: 0.875rem;
-            margin-top: 0.25rem;
-        }
-
-        .explanation {
-            color: #6b7280;
-            font-size: 0.875rem;
-            margin-top: 0.25rem;
-        }
-
-        .reset-btn {
-            width: 100%;
-            background: #3b82f6;
-            color: white;
-            padding: 0.75rem 1.5rem;
-            border: none;
-            border-radius: 0.5rem;
-            font-size: 1rem;
-            font-weight: 600;
-            cursor: pointer;
-            transition: background-color 0.2s;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.5rem;
-        }
-
-        .reset-btn:hover {
-            background: #2563eb;
-        }
-
-        .icon {
-            width: 1.25rem;
-            height: 1.25rem;
-        }
-
-        .trophy-icon {
-            width: 3rem;
-            height: 3rem;
-            margin: 0 auto 1rem;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Voornaamwoorde - Afrikaans FAL</title>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Arial, sans-serif; background: linear-gradient(135deg, #e0f2fe 0%, #f3e5f5 100%); color: #1f2937; min-height: 100vh; padding: 16px; }
+    .container { max-width: 1024px; margin: 0 auto; }
+    .nav-bar, .lesson-header, .pronoun-card, .quiz-container { background: #fff; border-radius: 8px; box-shadow: 0 4px 12px rgba(31,41,55,.12); }
+    .nav-bar { padding: 16px; margin-bottom: 24px; }
+    .nav-buttons { display: flex; gap: 12px; flex-wrap: wrap; }
+    .nav-btn { border: 0; border-radius: 8px; padding: 12px 18px; font-weight: 700; cursor: pointer; color: #2563eb; background: transparent; display: inline-flex; align-items: center; gap: 8px; font-size: 16px; }
+    .nav-btn:hover { background: #eff6ff; }
+    .nav-btn.active { background: #36b9bd; color: #fff; }
+    .nav-btn.quiz-btn { color: #7c3aed; }
+    .nav-btn.quiz-btn:hover { background: #f5f3ff; }
+    .nav-btn.quiz-btn.active { background: #36b9bd; color: #fff; }
+    .content-section { display: none; }
+    .content-section.active { display: block; }
+    .lesson-header { background: linear-gradient(135deg, #087f83 0%, #36b9bd 100%); color: #fff; padding: 32px; margin-bottom: 24px; }
+    .lesson-title, .quiz-header { margin: 0 0 8px; font-size: 32px; line-height: 1.2; display: flex; align-items: center; gap: 10px; }
+    .lesson-subtitle { margin: 0; color: #e6fffb; }
+    .pronoun-card { border-left: 5px solid #36b9bd; padding: 24px; margin-bottom: 20px; }
+    .pronoun-card.personal { border-left-color: #10b981; }
+    .pronoun-card.possessive { border-left-color: #3b82f6; }
+    .pronoun-card.relative { border-left-color: #8b5cf6; }
+    .pronoun-card.impersonal { border-left-color: #f59e0b; }
+    .card-title { margin: 0 0 8px; font-size: 22px; }
+    .card-description { margin: 0 0 14px; color: #4b5563; }
+    .pronoun-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-bottom: 12px; }
+    .pronoun-type { font-weight: 700; }
+    .example-box { padding: 12px; border-radius: 6px; background: #f8fafc; font-style: italic; margin-top: 12px; }
+    .quiz-container { padding: 28px; }
+    .quiz-header { color: #087f83; margin-bottom: 24px; }
+    .question-container { border-bottom: 1px solid #e5e7eb; padding-bottom: 20px; margin-bottom: 20px; }
+    .question-container:last-of-type { border-bottom: 0; }
+    .question-title { margin: 0 0 12px; font-size: 18px; }
+    .answer-input { width: 100%; padding: 12px; border: 1px solid #cbd5e1; border-radius: 8px; font-size: 16px; }
+    .radio-options { display: grid; gap: 8px; }
+    .radio-option { display: flex; align-items: center; gap: 10px; cursor: pointer; padding: 8px; border-radius: 6px; }
+    .radio-option:hover { background: #f8fafc; }
+    .submit-btn, .reset-btn { width: 100%; border: 0; border-radius: 8px; padding: 14px 18px; font-size: 16px; font-weight: 700; cursor: pointer; background: #36b9bd; color: #fff; }
+    .submit-btn:hover, .reset-btn:hover { background: #f4897c; }
+    .score-card { padding: 24px; border-radius: 8px; margin-bottom: 24px; text-align: center; }
+    .score-card.excellent { background: #ecfdf5; color: #065f46; }
+    .score-card.good { background: #fffbeb; color: #92400e; }
+    .score-card.needs-improvement { background: #fef2f2; color: #991b1b; }
+    .score-title { margin: 0 0 8px; font-size: 26px; }
+    .answer-review { border: 1px solid #e5e7eb; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .correct-answer, .user-answer.correct { color: #059669; }
+    .user-answer.incorrect { color: #dc2626; }
+    .explanation { color: #6b7280; }
+    @media (max-width: 640px) { body { padding: 10px; } .lesson-title, .quiz-header { font-size: 24px; } .lesson-header, .pronoun-card, .quiz-container { padding: 18px; } }
+  </style>
 </head>
 <body>
-    <div class="container">
-        <!-- Navigation -->
-        <div class="nav-bar">
-            <div class="nav-buttons">
-                <button class="nav-btn active" onclick="showSection('lesson')">
-                    <i data-lucide="book" class="icon"></i>
-                    Les
-                </button>
-                <button class="nav-btn quiz-btn" onclick="showSection('quiz')">
-                    <i data-lucide="target" class="icon"></i>
-                    Oefenvrae (10)
-                </button>
-            </div>
-        </div>
-
-        <!-- Lesson Section -->
-        <div id="lesson-section" class="content-section active">
-            <div class="lesson-header">
-                <h2 class="lesson-title">
-                    <i data-lucide="book" class="icon"></i>
-                    Voornaamwoorde - Mini-les
-                </h2>
-                <p class="lesson-subtitle">Afrikaans FAL</p>
-            </div>
-
-            <!-- Persoonlike Voornaamwoorde -->
-            <div class="pronoun-card personal">
-                <h3 class="card-title personal">
-                    <i data-lucide="users" class="icon"></i>
-                    1. Persoonlike Voornaamwoorde
-                </h3>
-                <p class="card-description">Verwys na mense/dinge</p>
-                <div class="pronoun-grid">
-                    <div>
-                        <span class="pronoun-type personal">Onderwerp:</span>
-                        <span style="margin-left: 0.5rem;">ek, jy, hy, sy, ons, julle, hulle, u</span>
-                    </div>
-                    <div>
-                        <span class="pronoun-type personal">Voorwerp:</span>
-                        <span style="margin-left: 0.5rem;">my, jou, hom, haar, ons, julle, hulle, u</span>
-                    </div>
-                </div>
-                <div class="example-box personal">
-                    Voorbeeld: <em>Ek</em> sien Anna; sy groet <em>my</em>.
-                </div>
-            </div>
-
-            <!-- Besitlike Voornaamwoorde -->
-            <div class="pronoun-card possessive">
-                <h3 class="card-title possessive">
-                    <i data-lucide="key" class="icon"></i>
-                    2. Besitlike Voornaamwoorde
-                </h3>
-                <p class="card-description">Wys eienaarskap</p>
-                <div class="pronoun-grid">
-                    <div>
-                        <span class="pronoun-type possessive">Attributief (voor selfst. nw.):</span>
-                        <span style="margin-left: 0.5rem;">my, jou, sy, haar, ons, julle, hulle, u</span>
-                    </div>
-                    <div>
-                        <span class="pronoun-type possessive">Absoluut (staan alleen):</span>
-                        <span style="margin-left: 0.5rem;">myne, joune, syne, hare, ons s'n, julle s'n, hulle s'n, u s'n</span>
-                    </div>
-                </div>
-                <div class="example-box possessive">
-                    Voorbeeld: Dis <em>haar</em> boek. Die boek is <em>hare</em>.
-                </div>
-            </div>
-
-            <!-- Betreklike Voornaamwoorde -->
-            <div class="pronoun-card relative">
-                <h3 class="card-title relative">
-                    <i data-lucide="arrow-right" class="icon"></i>
-                    3. Betreklike Voornaamwoorde
-                </h3>
-                <p class="card-description">Verbind sinne en verwys terug na voorafgaande woord</p>
-                <div style="margin-bottom: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;"><span class="pronoun-type relative">Algemeen:</span> <span style="margin-left: 0.5rem;">wat (vir mense én dinge)</span></div>
-                    <div style="margin-bottom: 0.5rem;"><span class="pronoun-type relative">Na voorsetsel + mens:</span> <span style="margin-left: 0.5rem;">vir wie, aan wie, met wie</span></div>
-                    <div><span class="pronoun-type relative">Na voorsetsel + ding:</span> <span style="margin-left: 0.5rem;">waarop, waarmee, waaroor</span></div>
-                </div>
-                <div class="example-box relative">
-                    Voorbeeld: Die man <em>vir wie</em> ek werk, is vriendelik. Die taak <em>waarmee</em> ons sukkel, is lank.
-                </div>
-            </div>
-
-            <!-- Onpersoonlike Voornaamwoorde -->
-            <div class="pronoun-card impersonal">
-                <h3 class="card-title impersonal">
-                    <i data-lucide="cloud" class="icon"></i>
-                    4. Onpersoonlike Voornaamwoorde
-                </h3>
-                <p class="card-description">"Leë" onderwerp of algemene verwysing</p>
-                <div style="margin-bottom: 0.75rem;">
-                    <div style="margin-bottom: 0.5rem;"><span class="pronoun-type impersonal">dit:</span> <span style="margin-left: 0.5rem;">weer/tyd/menings</span></div>
-                    <div><span class="pronoun-type impersonal">daar:</span> <span style="margin-left: 0.5rem;">in bestaan-konstruksies</span></div>
-                </div>
-                <div class="example-box impersonal">
-                    Voorbeeld: <em>Dit</em> reën. <em>Dit</em> is laat. <em>Daar</em> is 'n probleem.
-                </div>
-            </div>
-        </div>
-
-        <!-- Quiz Section -->
-        <div id="quiz-section" class="content-section">
-            <div class="quiz-container">
-                <h2 class="quiz-header">
-                    <i data-lucide="target" class="icon"></i>
-                    Oefenvrae - Voornaamwoorde
-                </h2>
-
-                <div id="quiz-questions">
-                    <!-- Questions will be inserted here by JavaScript -->
-                </div>
-
-                <div id="quiz-results" style="display: none;">
-                    <!-- Results will be inserted here by JavaScript -->
-                </div>
-            </div>
-        </div>
+  <div class="container">
+    <div class="nav-bar">
+      <div class="nav-buttons">
+        <button class="nav-btn active" type="button" data-section="lesson">📚 Les</button>
+        <button class="nav-btn quiz-btn" type="button" data-section="quiz">🎯 Oefenvrae (10)</button>
+      </div>
     </div>
 
-    <script>
-        // Initialize Lucide icons
-        createIcons();
+    <main id="lesson-section" class="content-section active">
+      <section class="lesson-header">
+        <h1 class="lesson-title">📚 Voornaamwoorde - Mini-les</h1>
+        <p class="lesson-subtitle">Afrikaans FAL</p>
+      </section>
 
-        const questions = [
-            {
-                id: 1,
-                question: 'Vul in (persoonlike – voorwerp): "Kan jy _(ek)__ help met wiskunde vanaand?"',
-                type: 'fill',
-                correctAnswer: 'my',
-                explanation: 'Persoonlike voornaamwoorde (voorwerp): my, jou, hom, haar, ons, julle, hulle, u'
-            },
-            {
-                id: 2,
-                question: 'Skryf met \'n besitlike (absoluut): "Die foon behoort aan Jade." → "Die foon is ____."',
-                type: 'fill',
-                correctAnswer: 'hare',
-                explanation: 'Besitlike voornaamwoorde (absoluut): myne, joune, syne, hare, ons s\'n, julle s\'n, hulle s\'n, u s\'n'
-            },
-            {
-                id: 3,
-                question: 'Kies die korrekte betreklike voornaamwoord: "Die onderwyser vir ____ ek respek het, help ons ná skool."',
-                type: 'multiple',
-                options: ['wat', 'wie', 'waarmee'],
-                correctAnswer: 'wie',
-                explanation: 'Na \'n voorsetsel + mens gebruik ons "wie": vir wie, aan wie, met wie'
-            },
-            {
-                id: 4,
-                question: 'Identifiseer die onpersoonlike voornaamwoord: "Dit klink asof daar môre reën gaan wees."',
-                type: 'fill',
-                correctAnswer: 'dit',
-                explanation: 'Onpersoonlike voornaamwoorde soos "dit" word gebruik vir weer, tyd en menings'
-            },
-            {
-                id: 5,
-                question: 'Verbind die sinne met \'n betreklike voornaamwoord: "Die vrou is professioneel. Ek werk vir die vrou." →',
-                type: 'fill',
-                correctAnswer: 'Die vrou vir wie ek werk, is professioneel.',
-                explanation: 'Mens na voorsetsel = "wie": Die vrou vir wie ek werk...'
-            },
-            {
-                id: 6,
-                question: 'Vervang "Maria en Piet" met die korrekte persoonlike voornaamwoord (onderwerp): "Maria en Piet loop na die winkel."',
-                type: 'multiple',
-                options: ['Hy', 'Sy', 'Hulle'],
-                correctAnswer: 'Hulle',
-                explanation: 'Maria en Piet (twee mense) = hulle'
-            },
-            {
-                id: 7,
-                question: 'Kies die korrekte besitlike voornaamwoord (attributief): "Waar is ____ (jy) sleutels?"',
-                type: 'multiple',
-                options: ['jou', 'joune', 'jouself'],
-                correctAnswer: 'jou',
-                explanation: 'Besitlike voornaamwoorde (attributief) staan voor \'n selfstandige naamwoord: jou sleutels'
-            },
-            {
-                id: 8,
-                question: 'Voltooi met die korrekte betreklike voornaamwoord: "Die boek ______ op die tafel lê, is interessant."',
-                type: 'fill',
-                correctAnswer: 'wat',
-                explanation: '"Wat" word gebruik vir beide mense én dinge: die boek wat...'
-            },
-            {
-                id: 9,
-                question: 'Kies die korrekte betreklike voornaamwoord: "Die pen ______ ek skryf, is rooi."',
-                type: 'multiple',
-                options: ['wat', 'waarmee', 'wie'],
-                correctAnswer: 'waarmee',
-                explanation: 'Na voorsetsel + ding: waarmee, waarop, waaroor. "Skryf met" = waarmee'
-            },
-            {
-                id: 10,
-                question: 'Identifiseer die tipe voornaamwoord in: "Daar is baie kinders in die park."',
-                type: 'multiple',
-                options: ['Persoonlik', 'Besitlik', 'Betreklik', 'Onpersoonlik'],
-                correctAnswer: 'Onpersoonlik',
-                explanation: '"Daar" in bestaan-konstruksies is \'n onpersoonlike voornaamwoord'
-            }
-        ];
+      <section class="pronoun-card personal">
+        <h2 class="card-title">1. Persoonlike Voornaamwoorde</h2>
+        <p class="card-description">Verwys na mense of dinge.</p>
+        <div class="pronoun-grid">
+          <div><span class="pronoun-type">Onderwerp:</span> ek, jy, hy, sy, ons, julle, hulle, u</div>
+          <div><span class="pronoun-type">Voorwerp:</span> my, jou, hom, haar, ons, julle, hulle, u</div>
+        </div>
+        <div class="example-box">Voorbeeld: <em>Ek</em> sien Anna; sy groet <em>my</em>.</div>
+      </section>
 
-        let answers = {};
-        let showResults = false;
+      <section class="pronoun-card possessive">
+        <h2 class="card-title">2. Besitlike Voornaamwoorde</h2>
+        <p class="card-description">Wys eienaarskap.</p>
+        <div class="pronoun-grid">
+          <div><span class="pronoun-type">Attributief:</span> my, jou, sy, haar, ons, julle, hulle, u</div>
+          <div><span class="pronoun-type">Absoluut:</span> myne, joune, syne, hare, ons s'n, julle s'n, hulle s'n, u s'n</div>
+        </div>
+        <div class="example-box">Voorbeeld: Dis <em>haar</em> boek. Die boek is <em>hare</em>.</div>
+      </section>
 
-        function showSection(section) {
-            // Hide all sections
-            document.querySelectorAll('.content-section').forEach(s => s.classList.remove('active'));
-            document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
-            
-            // Show selected section
-            document.getElementById(section + '-section').classList.add('active');
-            
-            // Update nav buttons
-            if (section === 'lesson') {
-                document.querySelector('.nav-btn:first-child').classList.add('active');
-            } else {
-                document.querySelector('.nav-btn.quiz-btn').classList.add('active');
-            }
+      <section class="pronoun-card relative">
+        <h2 class="card-title">3. Betreklike Voornaamwoorde</h2>
+        <p class="card-description">Verbind sinne en verwys terug na 'n voorafgaande woord.</p>
+        <div class="pronoun-grid">
+          <div><span class="pronoun-type">Algemeen:</span> wat</div>
+          <div><span class="pronoun-type">Voorsetsel + mens:</span> vir wie, aan wie, met wie</div>
+          <div><span class="pronoun-type">Voorsetsel + ding:</span> waarop, waarmee, waaroor</div>
+        </div>
+        <div class="example-box">Voorbeeld: Die man <em>vir wie</em> ek werk, is vriendelik. Die taak <em>waarmee</em> ons sukkel, is lank.</div>
+      </section>
 
-            if (section === 'quiz' && !document.querySelector('#quiz-questions').hasChildNodes()) {
-                renderQuiz();
-            }
-        }
+      <section class="pronoun-card impersonal">
+        <h2 class="card-title">4. Onpersoonlike Voornaamwoorde</h2>
+        <p class="card-description">Gebruik vir weer, tyd, menings of bestaan-konstruksies.</p>
+        <div class="pronoun-grid">
+          <div><span class="pronoun-type">dit:</span> weer, tyd, menings</div>
+          <div><span class="pronoun-type">daar:</span> bestaan-konstruksies</div>
+        </div>
+        <div class="example-box">Voorbeeld: <em>Dit</em> reën. <em>Dit</em> is laat. <em>Daar</em> is 'n probleem.</div>
+      </section>
+    </main>
 
-        function renderQuiz() {
-            const questionsContainer = document.getElementById('quiz-questions');
-            let html = '';
+    <main id="quiz-section" class="content-section">
+      <section class="quiz-container">
+        <h1 class="quiz-header">🎯 Oefenvrae - Voornaamwoorde</h1>
+        <div id="quiz-questions"></div>
+        <div id="quiz-results" style="display:none"></div>
+      </section>
+    </main>
+  </div>
 
-            questions.forEach((question, index) => {
-                html += `
-                    <div class="question-container">
-                        <h3 class="question-title">
-                            ${index + 1}. ${question.question}
-                        </h3>
-                `;
+  <script>
+    const questions = [
+      { id: 1, question: 'Vul in (persoonlike - voorwerp): "Kan jy _(ek)__ help met wiskunde vanaand?"', type: 'fill', correctAnswer: 'my', explanation: 'Persoonlike voornaamwoorde as voorwerp sluit in: my, jou, hom, haar, ons, julle, hulle, u.' },
+      { id: 2, question: 'Skryf met n besitlike (absoluut): "Die foon behoort aan Jade." -> "Die foon is ____."', type: 'fill', correctAnswer: 'hare', explanation: 'Die absolute besitlike vorm vir Jade/sy is "hare".' },
+      { id: 3, question: 'Kies die korrekte betreklike voornaamwoord: "Die onderwyser vir ____ ek respek het, help ons na skool."', type: 'multiple', options: ['wat', 'wie', 'waarmee'], correctAnswer: 'wie', explanation: 'Na n voorsetsel + mens gebruik ons "wie": vir wie, aan wie, met wie.' },
+      { id: 4, question: 'Identifiseer die onpersoonlike voornaamwoord: "Dit klink asof daar more reen gaan wees."', type: 'fill', correctAnswer: 'dit', explanation: '"Dit" word hier onpersoonlik gebruik vir n mening of waarneming.' },
+      { id: 5, question: 'Verbind die sinne: "Die vrou is professioneel. Ek werk vir die vrou."', type: 'fill', correctAnswer: 'Die vrou vir wie ek werk, is professioneel.', explanation: 'Mens na voorsetsel = "wie": Die vrou vir wie ek werk...' },
+      { id: 6, question: 'Vervang "Maria en Piet" met die korrekte persoonlike voornaamwoord: "Maria en Piet loop na die winkel."', type: 'multiple', options: ['Hy', 'Sy', 'Hulle'], correctAnswer: 'Hulle', explanation: 'Maria en Piet is twee mense, daarom gebruik ons "hulle".' },
+      { id: 7, question: 'Kies die korrekte besitlike voornaamwoord: "Waar is ____ (jy) sleutels?"', type: 'multiple', options: ['jou', 'joune', 'jouself'], correctAnswer: 'jou', explanation: 'Die attributiewe besitlike voornaamwoord staan voor die selfstandige naamwoord: jou sleutels.' },
+      { id: 8, question: 'Voltooi: "Die boek ______ op die tafel le, is interessant."', type: 'fill', correctAnswer: 'wat', explanation: '"Wat" word gebruik vir mense en dinge: die boek wat...' },
+      { id: 9, question: 'Kies die korrekte betreklike voornaamwoord: "Die pen ______ ek skryf, is rooi."', type: 'multiple', options: ['wat', 'waarmee', 'wie'], correctAnswer: 'waarmee', explanation: 'Skryf met n pen = die pen waarmee ek skryf.' },
+      { id: 10, question: 'Identifiseer die tipe voornaamwoord: "Daar is baie kinders in die park."', type: 'multiple', options: ['Persoonlik', 'Besitlik', 'Betreklik', 'Onpersoonlik'], correctAnswer: 'Onpersoonlik', explanation: '"Daar" in bestaan-konstruksies is n onpersoonlike voornaamwoord.' }
+    ];
 
-                if (question.type === 'fill') {
-                    html += `
-                        <input 
-                            type="text" 
-                            class="answer-input" 
-                            placeholder="Jou antwoord..."
-                            onchange="handleAnswerChange(${question.id}, this.value)"
-                        />
-                    `;
-                } else {
-                    html += '<div class="radio-options">';
-                    question.options.forEach(option => {
-                        html += `
-                            <label class="radio-option">
-                                <input 
-                                    type="radio" 
-                                    name="question-${question.id}" 
-                                    value="${option}"
-                                    onchange="handleAnswerChange(${question.id}, '${option}')"
-                                />
-                                <span>${option}</span>
-                            </label>
-                        `;
-                    });
-                    html += '</div>';
-                }
+    let answers = {};
 
-                html += '</div>';
-            });
+    function showSection(section) {
+      document.querySelectorAll('.content-section').forEach(item => item.classList.remove('active'));
+      document.querySelectorAll('.nav-btn').forEach(button => button.classList.remove('active'));
+      document.getElementById(section + '-section').classList.add('active');
+      document.querySelector(`[data-section="${section}"]`).classList.add('active');
+      if (section === 'quiz') renderQuiz();
+    }
 
-            html += `
-                <button class="submit-btn" onclick="checkAnswers()">
-                    Kontroleer Antwoorde
-                </button>
-            `;
+    function normalize(value) {
+      return String(value || '').toLowerCase().replace(/[.,!?]/g, '').replace(/\s+/g, ' ').trim();
+    }
 
-            questionsContainer.innerHTML = html;
-        }
+    function renderQuiz() {
+      const questionsContainer = document.getElementById('quiz-questions');
+      document.getElementById('quiz-results').style.display = 'none';
+      questionsContainer.style.display = 'block';
+      questionsContainer.innerHTML = questions.map((question, index) => {
+        const answerControl = question.type === 'fill'
+          ? `<input type="text" class="answer-input" placeholder="Jou antwoord..." data-question-id="${question.id}">`
+          : `<div class="radio-options">${question.options.map(option => `<label class="radio-option"><input type="radio" name="question-${question.id}" value="${option}" data-question-id="${question.id}"><span>${option}</span></label>`).join('')}</div>`;
+        return `<div class="question-container"><h2 class="question-title">${index + 1}. ${question.question}</h2>${answerControl}</div>`;
+      }).join('') + '<button class="submit-btn" type="button" id="check-answers">Kontroleer Antwoorde</button>';
+    }
 
-        function handleAnswerChange(questionId, answer) {
-            answers[questionId] = answer;
-        }
+    function checkAnswers() {
+      document.querySelectorAll('[data-question-id]').forEach(input => {
+        if ((input.type === 'radio' && input.checked) || input.type !== 'radio') answers[input.dataset.questionId] = input.value;
+      });
 
-        function checkAnswers() {
-            let score = 0;
-            questions.forEach(q => {
-                if (answers[q.id] && answers[q.id].toLowerCase().trim() === q.correctAnswer.toLowerCase()) {
-                    score++;
-                }
-            });
+      const score = questions.reduce((total, question) => total + (normalize(answers[question.id]) === normalize(question.correctAnswer) ? 1 : 0), 0);
+      const scoreClass = score >= 8 ? 'excellent' : score >= 6 ? 'good' : 'needs-improvement';
+      const message = score >= 8 ? 'Uitstekend! Jy verstaan voornaamwoorde baie goed.' : score >= 6 ? 'Goed gedoen! Kyk weer na die vrae wat jy verkeerd gehad het.' : 'Oefen nog n bietjie meer. Lees die les weer deur.';
+      const review = questions.map((question, index) => {
+        const userAnswer = answers[question.id] || 'Geen antwoord';
+        const isCorrect = normalize(userAnswer) === normalize(question.correctAnswer);
+        return `<div class="answer-review"><strong>${isCorrect ? 'Reg' : 'Kyk weer'}: ${index + 1}. ${question.question}</strong><p class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">Jou antwoord: ${userAnswer}</p>${isCorrect ? '' : `<p class="correct-answer">Korrekte antwoord: ${question.correctAnswer}</p>`}<p class="explanation">${question.explanation}</p></div>`;
+      }).join('');
 
-            showResults = true;
-            renderResults(score);
-        }
+      document.getElementById('quiz-questions').style.display = 'none';
+      document.getElementById('quiz-results').style.display = 'block';
+      document.getElementById('quiz-results').innerHTML = `<div class="score-card ${scoreClass}"><h2 class="score-title">Jou Telling: ${score}/10</h2><p>${message}</p></div><h2>Antwoorde en Verduidelikings</h2>${review}<button class="reset-btn" type="button" id="reset-quiz">Probeer Weer</button>`;
+    }
 
-        function renderResults(score) {
-            const questionsContainer = document.getElementById('quiz-questions');
-            const resultsContainer = document.getElementById('quiz-results');
-
-            questionsContainer.style.display = 'none';
-            resultsContainer.style.display = 'block';
-
-            let scoreClass = 'needs-improvement';
-            let message = 'Oefen nog \'n bietjie meer. Lees die les weer deur.';
-
-            if (score >= 8) {
-                scoreClass = 'excellent';
-                message = 'Uitstekend! Jy verstaan voornaamwoorde baie goed!';
-            } else if (score >= 6) {
-                scoreClass = 'good';
-                message = 'Goed gedoen! Kyk weer na die areas wat jy verkeerd gehad het.';
-            }
-
-            let html = `
-                <div class="results-container">
-                    <div class="score-card ${scoreClass}">
-                        <div class="trophy-icon">
-                            <i data-lucide="trophy"></i>
-                        </div>
-                        <h3 class="score-title">Jou Telling: ${score}/10</h3>
-                        <p class="score-message">${message}</p>
-                    </div>
-                </div>
-
-                <div class="answers-section">
-                    <h4>Antwoorde en Verduidelikings:</h4>
-            `;
-
-            questions.forEach((question, index) => {
-                const userAnswer = answers[question.id] || 'Geen antwoord';
-                const isCorrect = answers[question.id] && 
-                    answers[question.id].toLowerCase().trim() === question.correctAnswer.toLowerCase();
-
-                html += `
-                    <div class="answer-review">
-                        <div class="answer-header">
-                            <i data-lucide="${isCorrect ? 'check' : 'x'}" class="icon" style="color: ${isCorrect ? '#059669' : '#dc2626'};"></i>
-                            <div class="answer-content">
-                                <p style="font-weight: 600;">${index + 1}. ${question.question}</p>
-                                <p class="user-answer ${isCorrect ? 'correct' : 'incorrect'}">
-                                    Jou antwoord: ${userAnswer}
-                                </p>
-                                ${!isCorrect ? `<p class="correct-answer">Korrekte antwoord: ${question.correctAnswer}</p>` : ''}
-                                <p class="explanation">${question.explanation}</p>
-                            </div>
-                        </div>
-                    </div>
-                `;
-            });
-
-            html += `
-                </div>
-                <button class="reset-btn" onclick="resetQuiz()">
-                    <i data-lucide="refresh-cw" class="icon"></i>
-                    Probeer Weer
-                </button>
-            `;
-
-            resultsContainer.innerHTML = html;
-            createIcons();
-        }
-
-        function resetQuiz() {
-            answers = {};
-            showResults = false;
-            
-            const questionsContainer = document.getElementById('quiz-questions');
-            const resultsContainer = document.getElementById('quiz-results');
-            
-            questionsContainer.style.display = 'block';
-            resultsContainer.style.display = 'none';
-            
-            // Reset form inputs
-            document.querySelectorAll('.answer-input').forEach(input => input.value = '');
-            document.querySelectorAll('input[type="radio"]').forEach(input => input.checked = false);
-        }
-
-        // Initialize on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            createIcons();
-        });
-    </script>
+    document.addEventListener('click', event => {
+      const navButton = event.target.closest('[data-section]');
+      if (navButton) showSection(navButton.dataset.section);
+      if (event.target.id === 'check-answers') checkAnswers();
+      if (event.target.id === 'reset-quiz') { answers = {}; renderQuiz(); }
+    });
+  </script>
 </body>
 </html>
